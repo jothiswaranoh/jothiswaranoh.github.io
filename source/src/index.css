@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+
+@font-face { font-family: 'Inter Tight'; src: url('@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2'); font-weight: 100 800; font-display: swap; }
+
+@theme {
+  --color-paper: #f5f4f0;
+  --color-surface: #ffffff;
+  --color-ink: #0e0e10;
+  --color-muted: #5f6068;
+  --color-line: #e2e0da;
+  --color-accent: #2a29ff;
+  --color-night: #0b0c10;
+  --color-accent-night: #7c7bff;
+  --font-head: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+}
+
+@layer base {
+  :root { color-scheme: light; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 17px; line-height: 1.6; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-head); font-weight: 600; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+  .dark-band :focus-visible { outline-color: var(--color-accent-night); }
+  ::selection { background: var(--color-accent); color: #fff; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { transition-duration: 0.01ms !important; animation: none !important; }
+  }
+}
+
+@utility shell { max-width: 1440px; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 4rem); }
+@utility label { font-family: var(--font-mono); font-size: 13px; line-height: 1.5; letter-spacing: -0.01em; }
+@utility backdrop-night { background: radial-gradient(90% 75% at 50% 38%, #2c303a 0%, #14161c 55%, var(--color-night) 100%); }
+@utility backdrop-stone { background: radial-gradient(90% 75% at 50% 35%, #f6f4ef 0%, #dcd9d1 60%, #c8c5bc 100%); }
+@utility display { font-size: clamp(2.6rem, 6.2vw, 6rem); line-height: 0.98; }
